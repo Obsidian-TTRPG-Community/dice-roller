@@ -64,7 +64,11 @@ abstract class DataViewEnabledRoller extends BasicRoller<SectionRoller> {
         if (!this.isLink && this.data.displayAsEmbed) {
             this.containerEl.addClasses(["has-embed", "markdown-embed"]);
         }
-        this.getFiles();
+    }
+
+    async onload() {
+        await this.getFiles();
+        super.onload();
     }
 
     get typeText() {
@@ -136,8 +140,6 @@ abstract class DataViewEnabledRoller extends BasicRoller<SectionRoller> {
             );
         }
         await Promise.all(promises);
-        this.loaded = true;
-        this.trigger("loaded");
     }
     result: SectionRoller;
     async build() {
