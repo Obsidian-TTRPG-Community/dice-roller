@@ -14,6 +14,7 @@ import { GenericFileRoller } from "../roller";
 import { API } from "src/api/api";
 import type { DiceRollerSettings } from "src/settings/settings.types";
 import type { LexicalToken } from "src/lexer/lexer";
+import { samePosition } from "src/utils/util";
 
 class SubRollerResult {
     result: string = "";
@@ -320,10 +321,10 @@ export class TableRoller extends GenericFileRoller<string> {
             );
         }
 
-        const section = this.cache.sections?.find(
-            (s) => s.position == this.cache.blocks[this.block].position
-        );
         const position = this.cache.blocks[this.block].position;
+        const section = this.cache.sections?.find((section) =>
+            samePosition(section.position, position)
+        );
         const content = data.slice(position.start.offset, position.end.offset);
 
         if (!(await this.checkForDirtiness(content))) return;
