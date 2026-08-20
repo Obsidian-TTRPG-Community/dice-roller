@@ -384,7 +384,7 @@ export class TableRoller extends GenericFileRoller<string> {
             if (this.header === "xy" && !table.columns.has("xy")) {
                 this.options = [];
                 for (const column of Array.from(table.columns.values()).slice(
-                    1
+                    this.isLookup ? 1 : 0
                 )) {
                     this.options.push(...column);
                 }
