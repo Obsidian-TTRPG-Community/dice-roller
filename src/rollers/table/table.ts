@@ -368,7 +368,9 @@ export class TableRoller extends GenericFileRoller<string> {
                                 .map((s) => s.trim());
 
                             let [, min, max] =
-                                range.match(/(\d+)(?:[^\d]+?(\d+))?/) ?? [];
+                                range.match(
+                                    /(-?\d+)(?:[^\d]+?(-?\d+))?/
+                                ) ?? [];
 
                             if (!min && !max) return;
                             return [
