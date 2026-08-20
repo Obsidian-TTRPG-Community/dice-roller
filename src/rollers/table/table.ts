@@ -420,14 +420,13 @@ function extract(content: string) {
         ret.push([header.trim(), []]);
     }
 
-    for (let line of lines.slice(2)) {
+    for (let line of inner.slice(2)) {
         const entries = line
             .trim()
             .replace(/\\\|/g, "{ESCAPED_PIPE}")
             .split(SPLIT)
             .map((e) => e.replace(/{ESCAPED_PIPE}/g, "\\|"))
-            .map((e) => e.trim())
-            .filter((e) => e.length);
+            .map((e) => e.trim());
 
         rows.push(entries.join(" | "));
 
