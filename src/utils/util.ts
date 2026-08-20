@@ -1,4 +1,4 @@
-import { TFile } from "obsidian";
+import type { Pos, TFile } from "obsidian";
 import type { ResultInterface, ResultMapInterface } from "src/rollers/dice/dice";
 
 const MATCH = /^\|?([\s\S]+?)\|?$/;
@@ -39,6 +39,20 @@ export function extract(content: string) {
         columns: Object.fromEntries(ret),
         rows: rows
     };
+}
+
+/**
+ * Checks whether two cached positions identify the same range in a file.
+ * Start and end offsets uniquely identify the range; line and column are derived.
+ *
+ * @param first First position to compare.
+ * @param second Second position to compare.
+ */
+export function samePosition(first: Pos, second: Pos): boolean {
+    return (
+        first.start.offset === second.start.offset &&
+        first.end.offset === second.end.offset
+    );
 }
 
 /**

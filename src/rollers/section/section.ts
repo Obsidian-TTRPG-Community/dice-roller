@@ -2,7 +2,6 @@ import {
     type BlockCache,
     type CachedMetadata,
     type ListItemCache,
-    type Pos,
     type SectionCache,
     Component,
     MarkdownRenderer,
@@ -12,6 +11,7 @@ import {
 import { SECTION_REGEX } from "src/utils/constants";
 import { GenericEmbeddedRoller } from "../roller";
 import { Icons } from "src/utils/icons";
+import { samePosition } from "src/utils/util";
 
 type RollerCache = SectionCache | ListItemCache;
 
@@ -255,11 +255,3 @@ export class SectionRoller extends GenericEmbeddedRoller<RollerCache> {
         });
     }
 }
-
-const samePosition = (pos: Pos, pos2: Pos) => {
-    return (
-        pos.start.col == pos2.start.col &&
-        pos.start.line == pos2.start.line &&
-        pos.start.offset == pos2.start.offset
-    );
-};
