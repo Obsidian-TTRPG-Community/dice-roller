@@ -148,14 +148,13 @@ abstract class DataViewEnabledRoller extends BasicRoller<SectionRoller> {
             });
         }
         const results: SectionRoller[] = [];
-        const clone = new Map(this.results.map((r, i) => [i, r]));
+        const remaining = [...this.results];
         for (let i = 0; i < this.rolls; i++) {
-            if (!clone.size) continue;
-            const result = this.getRandomBetween(0, clone.size - 1);
-            const cloned = clone.get(result);
+            if (!remaining.length) break;
+            const result = this.getRandomBetween(0, remaining.length - 1);
+            const [cloned] = remaining.splice(result, 1);
             await cloned.roll();
             results.push(cloned);
-            clone.delete(result);
         }
         if (this.isLink) {
             const text: string[] = results.reduce((a, b, i, arr) => {
