@@ -164,7 +164,7 @@ export class SectionRoller extends GenericEmbeddedRoller<RollerCache> {
         if (!link) throw new Error("Could not parse link.");
 
         this.rolls = (roll && !isNaN(Number(roll)) && Number(roll)) ?? 1;
-        this.path = decodeURIComponent(link.replace(/(\[|\]|\(|\))/g, ""));
+        this.path = decodeURIComponent(link);
         this.types = types?.split(",");
         this.levels = types
             ?.split(",")
