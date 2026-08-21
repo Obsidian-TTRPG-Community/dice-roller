@@ -61,7 +61,7 @@ export class TableRoller extends GenericFileRoller<string> {
         }
         this.rolls = 1;
 
-        this.path = decodeURIComponent(link.replace(/(\[|\]|\(|\))/g, ""));
+        this.path = decodeURIComponent(link);
         this.block = block
             .replace(/(\^|#)/g, "")
             .trim()
