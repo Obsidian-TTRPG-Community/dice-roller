@@ -4,7 +4,6 @@ import {
     MarkdownRenderer,
     Notice,
     setIcon,
-    TFile,
     type CachedMetadata
 } from "obsidian";
 
@@ -160,25 +159,24 @@ export class TableRoller extends GenericFileRoller<string> {
                 subRoller.addContexts(...this.components);
                 // Roll it
                 await subRoller.roll();
-                // Get sub result
-                const rollerResult = await this.getSubResult(subRoller.result);
-
-                let result: string;
-                if ((rollerResult.result as any) instanceof TFile) {
-                    result = (rollerResult.result as unknown as TFile).basename;
-                } else {
-                    result = rollerResult.result;
-                }
+                // Nested rollers may return domain objects; use their textual replacement API.
+                const replacer = await subRoller.getReplacer();
+                const rollerResult = await this.getSubResult(replacer);
 
                 // Replace dice block by sub result
-                res.result = res.result.replace(foundRoller[0], result);
+                res.result = res.result.replace(
+                    foundRoller[0],
+                    rollerResult.result
+                );
 
                 // Update tooltip
                 if (subRoller instanceof TableRoller) {
                     subTooltips.push(subRoller.combinedTooltip);
                 } else {
                     const [top, bottom] = subRoller.getTooltip().split("\n");
-                    subTooltips.push(top + " --> " + bottom);
+                    subTooltips.push(
+                        top + " --> " + (bottom ?? rollerResult.result)
+                    );
                 }
             }
         }
