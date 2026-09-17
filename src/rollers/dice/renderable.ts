@@ -28,6 +28,7 @@ export const RenderTypes = {
     /** Special */
     FUDGE: "fudge",
     STUNT: "stunt",
+    HUNGER: "hunger",
 
     /** Genesys */
     BOOST: "boost",

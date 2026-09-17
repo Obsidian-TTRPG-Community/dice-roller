@@ -761,6 +761,17 @@ class StuntDiceGeometry extends D6DiceGeometry {
         return "red";
     }
 }
+class HungerDiceGeometry extends D10DiceGeometry {
+    constructor(
+        w: number,
+        h: number,
+        options: Partial<DiceOptions> = DEFAULT_DICE_OPTIONS,
+        scaler: number
+    ) {
+        super(w, h, options, scaler);
+        this.setColor({ diceColor: "#8B0000", textColor: "#FFFFFF" });
+    }
+}
 class D4DiceGeometry extends DiceGeometry {
     mass = 300;
     tab = -0.1;
@@ -1151,6 +1162,7 @@ export {
     D6DiceGeometry,
     D4DiceGeometry,
     FudgeDiceGeometry,
-    StuntDiceGeometry
+    StuntDiceGeometry,
+    HungerDiceGeometry
     //Genesys
 };

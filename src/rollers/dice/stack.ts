@@ -11,6 +11,7 @@ import { DiceRoller } from "./dice";
 import { PercentRoller } from "./percentage";
 import { StuntRoller } from "./stunt";
 import { FudgeRoller } from "./fudge";
+import { VampireRoller } from "./vampire";
 
 export class BasicStackRoller extends Roller<number> {
     constructor(
@@ -231,6 +232,16 @@ export class BasicStackRoller extends Roller<number> {
                     index++;
                     break;
                 }
+                case "vampire": {
+                    if (!this.dice[index]) {
+                        this.dice[index] = new VampireRoller(dice.value, dice);
+                    }
+
+                    this.stack.push(this.dice[index]);
+                    this.stackCopy.push(this.dice[index]);
+                    index++;
+                    break;
+                }
 
                 case "%": {
                     if (!this.dice[index]) {
@@ -389,6 +400,24 @@ export class StackRoller extends RenderableRoller<number> {
             this.containerEl.addClass("is-min");
         } else {
             this.containerEl.removeClass("is-min");
+        }
+
+        const vampireDice = this.children.filter(
+            (dice): dice is VampireRoller => dice instanceof VampireRoller
+        );
+        if (vampireDice.length) {
+            this.containerEl.toggleClass(
+                "is-critical",
+                vampireDice.some((dice) => dice.critical)
+            );
+            this.containerEl.toggleClass(
+                "is-messy-critical",
+                vampireDice.some((dice) => dice.messy)
+            );
+            this.containerEl.toggleClass(
+                "is-bestial",
+                vampireDice.some((dice) => dice.bestial)
+            );
         }
     }
     async onClick(evt: MouseEvent) {
@@ -621,6 +650,16 @@ export class StackRoller extends RenderableRoller<number> {
                     index++;
                     break;
                 }
+                case "vampire": {
+                    if (!this.children[index]) {
+                        this.children[index] = new VampireRoller(
+                            dice.value,
+                            dice
+                        );
+                    }
+                    index++;
+                    break;
+                }
 
                 case "%": {
                     if (!this.children[index]) {
@@ -715,6 +754,7 @@ export class StackRoller extends RenderableRoller<number> {
                     break;
                 }
                 case "stunt":
+                case "vampire":
                 case "fudge":
                 case "%":
                 case "dice": {
