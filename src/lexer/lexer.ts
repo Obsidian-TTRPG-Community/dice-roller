@@ -186,6 +186,7 @@ class LexerClass {
             }
         },
         stunt: /1[Dd]S/u,
+        vampire: /\d+[Dd]v(?:h\d+)?/u,
         "%": /\d+[Dd]\d+%/u,
         fudge: {
             match: /(?:\d*[Dd])?[Dd]?F/u,

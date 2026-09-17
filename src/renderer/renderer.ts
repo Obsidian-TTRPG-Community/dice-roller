@@ -18,7 +18,8 @@ import DiceGeometry, {
     GenesysForceDiceGeometry,
     GenesysProficiencyDiceGeometry,
     GenesysSetbackDiceGeometry,
-    StuntDiceGeometry
+    StuntDiceGeometry,
+    HungerDiceGeometry
 } from "./geometries";
 
 import {
@@ -744,6 +745,17 @@ class DiceFactory extends Component {
                 );
                 break;
             }
+            case RenderTypes.HUNGER: {
+                dice.push(
+                    new D10Dice(
+                        this.width,
+                        this.height,
+                        this.clone("hunger"),
+                        vector
+                    )
+                );
+                break;
+            }
             case RenderTypes.D12: {
                 dice.push(
                     new D12Dice(
@@ -932,6 +944,12 @@ class DiceFactory extends Component {
             this.options.scaler
         ).create();
         this.dice.stunt = new StuntDiceGeometry(
+            this.width,
+            this.height,
+            this.colors,
+            this.options.scaler
+        ).create();
+        this.dice.hunger = new HungerDiceGeometry(
             this.width,
             this.height,
             this.colors,

@@ -566,6 +566,30 @@ test('Lexer should parse "5dS', () => {
     expect(Lexer.parse("5dS").unwrapErr()).toBe("Could not parse");
 });
 
+test('Lexer should parse "5dvh3', () => {
+    let actual = Lexer.parse("5dvh3").unwrap().map(toLexicalToken);
+    expect(actual).toEqual([
+        {
+            conditions: undefined,
+            parenedDice: undefined,
+            type: "vampire",
+            value: "5dvh3"
+        }
+    ]);
+});
+
+test('Lexer should parse "2dv', () => {
+    let actual = Lexer.parse("2dv").unwrap().map(toLexicalToken);
+    expect(actual).toEqual([
+        {
+            conditions: undefined,
+            parenedDice: undefined,
+            type: "vampire",
+            value: "2dv"
+        }
+    ]);
+});
+
 // BLOCKS =====================================================================
 
 test('Lexer should parse "[[Note]]', () => {
