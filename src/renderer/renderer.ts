@@ -124,27 +124,23 @@ class DiceRendererClass extends Component {
 
     setData(data: RendererData) {
         this.data = data;
-        if (!this.factory) {
-            this.factory = new DiceFactory(this.WIDTH, this.HEIGHT, {
-                diceColor: this.data.diceColor,
-                textColor: this.data.textColor,
-                colorfulDice: this.data.colorfulDice,
-                scaler: this.data.scaler,
-                textFont: this.data.textFont,
-                narrativeSymbolSet: this.data.narrativeSymbolSet
-            });
-        } else {
-            this.factory.width = this.WIDTH;
-            this.factory.height = this.HEIGHT;
-            this.factory.updateDice(this.data);
+        // The dice are built on first use (see the factory getter). Building them here
+        // drew every face of every die at plugin load, which slowed Obsidian's startup.
+        if (this.#factory) {
+            this.#factory.width = this.WIDTH;
+            this.#factory.height = this.HEIGHT;
+            this.#factory.updateDice(this.data);
         }
     }
-    constructor() {
-        super();
-        this.renderer = new WebGLRenderer({
-            alpha: true,
-            antialias: true
-        });
+    // The WebGL renderer is created when dice are first rendered, not when the plugin
+    // loads: creating a WebGL context is slow and most sessions never render dice.
+    #ensureRenderer() {
+        if (!this.renderer) {
+            this.renderer = new WebGLRenderer({
+                alpha: true,
+                antialias: true
+            });
+        }
     }
     getDiceForRoller(roller: DiceRoller): DiceShape[] {
         return this.factory.getDiceForRoller(roller, this.getVector());
@@ -170,10 +166,24 @@ class DiceRendererClass extends Component {
             });
         });
     }
-    factory: DiceFactory;
+    #factory: DiceFactory;
+    get factory(): DiceFactory {
+        if (!this.#factory) {
+            this.#factory = new DiceFactory(this.WIDTH, this.HEIGHT, {
+                diceColor: this.data.diceColor,
+                textColor: this.data.textColor,
+                colorfulDice: this.data.colorfulDice,
+                scaler: this.data.scaler,
+                textFont: this.data.textFont,
+                narrativeSymbolSet: this.data.narrativeSymbolSet
+            });
+        }
+        return this.#factory;
+    }
 
     onload() {
         this.loaded = true;
+        this.#ensureRenderer();
 
         this.addChild(this.factory);
 
