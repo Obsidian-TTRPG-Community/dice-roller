@@ -60,12 +60,8 @@ export default class DiceProcessor extends Component {
         let nodeList = el.querySelectorAll("code");
         if (!nodeList.length) return;
 
-        const path = ctx.sourcePath;
         const file = this.app.vault.getAbstractFileByPath(ctx.sourcePath);
         const info = ctx.getSectionInfo(el);
-
-        if ((!file || !(file instanceof TFile)) && path != "STATBLOCK_RENDERER")
-            return;
 
         for (let index = 0; index < nodeList.length; index++) {
             const node = nodeList.item(index);
