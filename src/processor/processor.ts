@@ -146,6 +146,9 @@ export default class DiceProcessor extends Component {
                 if (roller == null) {
                     return;
                 }
+                /** Hide the formula until the result replaces it. If nothing does, show it again. */
+                node.hide();
+                window.setTimeout(() => node.show(), 20000);
                 /** Add the roller to the child context, so it can be unloaded with the context. */
                 roller.onLoad(async () => {
                     await roller.roll();

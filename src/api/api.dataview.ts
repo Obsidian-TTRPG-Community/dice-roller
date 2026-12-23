@@ -1,4 +1,4 @@
-import { Component, TFile, type App } from "obsidian";
+import { Component, TFile, type App, type EventRef } from "obsidian";
 import { getAPI } from "obsidian-dataview";
 import type { DvAPIInterface } from "obsidian-dataview/lib/typings/api";
 import { Lexer } from "src/lexer/lexer";
@@ -8,6 +8,16 @@ declare module "obsidian" {
         plugins: {
             getPlugin: (plugin: string) => Plugin;
         };
+    }
+    interface MetadataCache {
+        on(name: "dataview:index-ready", callback: () => void): EventRef;
+    }
+}
+
+declare module "obsidian-dataview/lib/data-index/index" {
+    interface FullIndex {
+        /** Missing in old versions of Dataview. */
+        initialized?: boolean;
     }
 }
 
@@ -40,14 +50,20 @@ class DVManager extends Component {
     async dataviewReady() {
         return new Promise((resolve) => {
             if (!this.canUseDataview) resolve(false);
-            if (this.api) {
-                resolve(true);
-            }
-            this.registerEvent(
-                this.app.metadataCache.on("dataview:api-ready", () => {
-                    this.api = getAPI();
+            /** Dataview shares its API before it has indexed the vault. Queries miss files until then. */
+            const resolveIfIndexed = () => {
+                this.api = getAPI();
+                if (this.api && this.api.index.initialized !== false) {
                     resolve(true);
-                })
+                }
+            };
+            resolveIfIndexed();
+            const { metadataCache } = this.app;
+            this.registerEvent(
+                metadataCache.on("dataview:api-ready", resolveIfIndexed)
+            );
+            this.registerEvent(
+                metadataCache.on("dataview:index-ready", resolveIfIndexed)
             );
         });
     }
